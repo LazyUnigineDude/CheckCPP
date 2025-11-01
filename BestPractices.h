@@ -34,3 +34,20 @@ std::shared_ptr<int> X(std::unique_ptr<int> x) { return std::make_shared<int>(*x
 //Just use normal * in arg if you dont intend to change the pointers and only their values
 //std::shared_ptr<int> sPtr = X(std::move(uPtr));
 //std::cout << "Count: " << sPtr.use_count() << "\n";
+
+struct Point {
+	int x, y;
+
+	const bool operator==(const Point& Other) {
+		return this->x == x && this->y == y;
+	}
+};
+
+struct Line {
+	Point A, B;
+
+	const bool operator==(const Line& Other) {
+		return (this->A == Other.A && this->B == Other.B) ||
+			   (this->B == Other.A && this->A == Other.B);
+	}
+};

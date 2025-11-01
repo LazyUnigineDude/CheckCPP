@@ -30,10 +30,10 @@
     <Filter Include="Header Files\C++20">
       <UniqueIdentifier>{2483a021-ed7d-46ce-a723-aab94c22df7e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\DesignPatterns">
+    <Filter Include="Header Files\Design Patterns">
       <UniqueIdentifier>{00f03af9-e192-4bd9-af32-bdaba3a2723f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\DesignPatterns\Similarish">
+    <Filter Include="Header Files\Design Patterns\Similarish">
       <UniqueIdentifier>{a47f00aa-620d-457d-bffe-3da9e2533194}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -131,34 +131,37 @@
       <Filter>Header Files\C++20</Filter>
     </ClInclude>
     <ClInclude Include="StrategyPattern.h">
-      <Filter>Header Files\DesignPatterns</Filter>
+      <Filter>Header Files\Design Patterns</Filter>
     </ClInclude>
     <ClInclude Include="ObserverPattern.h">
-      <Filter>Header Files\DesignPatterns</Filter>
+      <Filter>Header Files\Design Patterns</Filter>
     </ClInclude>
     <ClInclude Include="AbstractandInterface.h">
       <Filter>Header Files\Data Structures</Filter>
     </ClInclude>
     <ClInclude Include="FactoryPattern.h">
-      <Filter>Header Files\DesignPatterns</Filter>
+      <Filter>Header Files\Design Patterns</Filter>
     </ClInclude>
     <ClInclude Include="SingletonPattern.h">
-      <Filter>Header Files\DesignPatterns</Filter>
+      <Filter>Header Files\Design Patterns</Filter>
     </ClInclude>
     <ClInclude Include="CommandPattern.h">
-      <Filter>Header Files\DesignPatterns</Filter>
+      <Filter>Header Files\Design Patterns</Filter>
     </ClInclude>
     <ClInclude Include="AdapterPattern.H">
-      <Filter>Header Files\DesignPatterns\Similarish</Filter>
+      <Filter>Header Files\Design Patterns\Similarish</Filter>
     </ClInclude>
     <ClInclude Include="DecoratorPattern.h">
-      <Filter>Header Files\DesignPatterns\Similarish</Filter>
+      <Filter>Header Files\Design Patterns\Similarish</Filter>
     </ClInclude>
     <ClInclude Include="FacadePattern.h">
-      <Filter>Header Files\DesignPatterns\Similarish</Filter>
+      <Filter>Header Files\Design Patterns\Similarish</Filter>
     </ClInclude>
     <ClInclude Include="BestPractices.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TimeCheck.h">
+      <Filter>Header Files\FunStuffToDo</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

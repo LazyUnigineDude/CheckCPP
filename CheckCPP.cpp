@@ -1,56 +1,50 @@
 ﻿#include <iostream>
-#include <algorithm>
 #include "BestPractices.h"
 #include <vector>
 
-struct Example {
-	Example() { std::cout << "base constructor\n"; }
-	virtual ~Example() = 0;
-	virtual void Int() = 0;
-};
-Example::~Example() { std::cout << "base Called\n"; }
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <ctime>
+#include <chrono>
 
-struct Ex : Example {
-	Ex() { std::cout << "derived Constructor\n"; }
-	~Ex() override { std::cout << "derived Called\n"; }
-	void Int() override {}
-	void Int(int x) { std::cout << " Hello " << x << "\n"; }
-};
+// Function to convert time string to minutes since epoch
+std::size_t timeStringToMinutes(const std::string& timeString) {
+    std::tm tmStruct = {};
+    std::istringstream timeStream(timeString);
 
-struct Example2 {
-	Example2() { std::cout << "base constructor\n"; }
-	~Example2() { std::cout << "base Called\n"; }
-};
+    // Specify the format of the time string
+    timeStream >> std::get_time(&tmStruct, "%Y-%m-%d %H:%M:%S");
 
-struct Ex2 : Example2 {
-	Ex2() { std::cout << "derived Constructor\n"; }
-	~Ex2() { std::cout << "derived Called\n"; }
-};
+    if (timeStream.fail()) {
+        std::cerr << "Failed to parse time string." << std::endl;
+        return 0;
+    }
 
-struct BasicStruct {
-	BasicStruct() = default;
-	BasicStruct(const int& x) { this->x = &x; std::cout << "Created " << &this->x << "\n"; }
-	~BasicStruct() { std::cout << "Deleted " << &x <<"\n"; }
-	int const* x;
-};
+    // Convert the std::tm structure to a time_point
+    std::chrono::system_clock::time_point timePoint = std::chrono::system_clock::from_time_t(std::mktime(&tmStruct));
 
+    // Calculate the duration in minutes
+    auto duration = std::chrono::duration_cast<std::chrono::minutes>(timePoint.time_since_epoch());
+
+    return static_cast<std::size_t>(duration.count());
+}
 
 int main() {
+    std::string startTimeString = "2024-01-31 07:30:00";
+    std::string endTimeString = "2024-01-31 06:22:00";
 
-	//Ex2 x;
+    std::size_t startMinutes = timeStringToMinutes(startTimeString);
+    std::size_t endMinutes = timeStringToMinutes(endTimeString);
+
+    std::size_t timeDifference = startMinutes - endMinutes;
+
+    // Output the result
+    std::cout << "Time difference in minutes: " << timeDifference << " minutes." << std::endl;
+
 
 	//std::unique_ptr<int> g = std::make_unique<int>(4);
-
 	//auto y = X(std::move(g));
-	//std::cout << "Count: " << y.use_count() << "\n";
-
-	//std::vector<int> Vector{ 5, 10, 25, 2, 1350, 13, 24 };
-	//std::sort(Vector.begin(), Vector.end(), [&](const int& l, const int& r) { return l < r; });
-	//for (const int& i : Vector) { std::cout << i << " "; }
-	//std::cout << "\n";
-
-	BasicStruct S = BasicStruct(2);
-	S = BasicStruct(3);
 
 	return 0;
 }
